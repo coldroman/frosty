@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cold | 寒 — Links</title>
-    <link rel="icon" type="image/png" href="https://github.com/coldroman.png" />
+    <title>Project Frosty</title>
+    <!-- Standalone link chain SVG favicon without background box, muted frosty slate-blue gradient -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='ice' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%233b6e9c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23ice)' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 19.5a5.5 5.5 0 0 0 7.8.5l3.2-3.2a5.5 5.5 0 0 0-7.8-7.8l-1.8 1.8'/%3E%3Cpath d='M19.5 12.5a5.5 5.5 0 0 0-7.8-.5l-3.2 3.2a5.5 5.5 0 0 0 7.8 7.8l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E"
+    />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,10 +22,10 @@
       rel="stylesheet"
     />
 
-    <!-- React & Babel Standalone -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- React & Babel Standalone (jsDelivr CDN for high reliability in sandboxed iframes) -->
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
 
     <style>
       html {
@@ -60,12 +65,13 @@
             showMore: 'Show more',
             showLess: 'Show less',
             copiedBadge: 'Copied',
+            soonBadge: 'Soon',
             discordOpenAria: 'Open Discord in new tab',
-            copyright: '© 2027 coldproject. All rights reserved.',
             themeDarkAria: 'Switch to dark theme',
             themeLightAria: 'Switch to light theme',
             telegramDirect: 'Direct message',
             telegramChannel: 'Telegram channel',
+            rightsReserved: 'All rights reserved.',
           },
           ru: {
             name: 'cold | 寒',
@@ -73,12 +79,13 @@
             showMore: 'Показать ещё',
             showLess: 'Свернуть',
             copiedBadge: 'Скопировано',
+            soonBadge: 'Скоро',
             discordOpenAria: 'Открыть Discord в новой вкладке',
-            copyright: '© 2027 coldproject. Все права защищены.',
             themeDarkAria: 'Включить тёмную тему',
             themeLightAria: 'Включить светлую тему',
             telegramDirect: 'Открыть диалог',
             telegramChannel: 'Открыть канал',
+            rightsReserved: 'Все права защищены.',
           },
         },
       };
@@ -151,14 +158,14 @@
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
           </svg>
         ),
-        spotify: (props) => (
-          <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-          </svg>
-        ),
         threads: (props) => (
           <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
             <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z" />
+          </svg>
+        ),
+        spotify: (props) => (
+          <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
           </svg>
         ),
         steam: (props) => (
@@ -221,18 +228,6 @@
           },
         },
         {
-          id: 'spotify',
-          name: 'Spotify',
-          subtitle: {
-            en: 'Music & playlists',
-            ru: 'Музыка и плейлисты',
-          },
-          url: 'https://open.spotify.com/user/a8pnuqq51fd8ogl5g306iey62?si=JtlZEXHLQtuVoRpj45c9eQ&utm_source=copy-link',
-          icon: SocialIcons.spotify,
-          glowColor: 'rgba(29, 185, 84, 0.4)',
-          bgStyle: { backgroundColor: '#1DB954' },
-        },
-        {
           id: 'threads',
           name: 'Threads',
           subtitle: {
@@ -243,6 +238,18 @@
           icon: SocialIcons.threads,
           glowColor: 'rgba(15, 23, 42, 0.35)',
           bgStyle: { backgroundColor: '#0A0A0A' },
+        },
+        {
+          id: 'spotify',
+          name: 'Spotify',
+          subtitle: {
+            en: 'Music & playlists',
+            ru: 'Музыка и плейлисты',
+          },
+          url: 'https://open.spotify.com/user/a8pnuqq51fd8ogl5g306iey62?si=JtlZEXHLQtuVoRpj45c9eQ&utm_source=copy-link',
+          icon: SocialIcons.spotify,
+          glowColor: 'rgba(29, 185, 84, 0.4)',
+          bgStyle: { backgroundColor: '#1DB954' },
         },
         {
           id: 'steam',
@@ -278,7 +285,7 @@
             en: 'Anime & favorites',
             ru: 'Аниме и избранное',
           },
-          url: 'https://shikimori.one/coldroman',
+          url: 'https://shikimori.io/coldroman',
           icon: SocialIcons.shikimori,
           glowColor: 'rgba(52, 52, 52, 0.38)',
           bgStyle: { backgroundColor: '#343434' },
@@ -307,6 +314,7 @@
         const [isAnimating, setIsAnimating] = useState(false);
         const [discordCopied, setDiscordCopied] = useState(false);
         const [handleCopied, setHandleCopied] = useState(false);
+        const [channelSoonVisible, setChannelSoonVisible] = useState(false);
         const [telegramMenuOpen, setTelegramMenuOpen] = useState(false);
 
         const isDark = theme === 'dark';
@@ -314,8 +322,8 @@
         const animationTimeoutRef = useRef(null);
         const copyTimeoutRef = useRef(null);
         const handleCopyTimeoutRef = useRef(null);
+        const channelSoonTimeoutRef = useRef(null);
         const langTimeoutRef = useRef(null);
-        const telegramCloseTimeoutRef = useRef(null);
         const scrollRafRef = useRef(null);
         const expandedAtRef = useRef(0);
         const collapsedAtRef = useRef(0);
@@ -352,8 +360,8 @@
             if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
             if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
             if (handleCopyTimeoutRef.current) clearTimeout(handleCopyTimeoutRef.current);
+            if (channelSoonTimeoutRef.current) clearTimeout(channelSoonTimeoutRef.current);
             if (langTimeoutRef.current) clearTimeout(langTimeoutRef.current);
-            if (telegramCloseTimeoutRef.current) clearTimeout(telegramCloseTimeoutRef.current);
             if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
           };
         }, []);
@@ -490,17 +498,15 @@
           };
         }, [isAnimating]);
 
-        const handleTelegramEnter = () => {
-          if (telegramCloseTimeoutRef.current) {
-            clearTimeout(telegramCloseTimeoutRef.current);
+        const handleTelegramChannelClick = (e) => {
+          e.preventDefault();
+          setChannelSoonVisible(true);
+          if (channelSoonTimeoutRef.current) {
+            clearTimeout(channelSoonTimeoutRef.current);
           }
-          setTelegramMenuOpen(true);
-        };
-
-        const handleTelegramLeave = () => {
-          telegramCloseTimeoutRef.current = window.setTimeout(() => {
-            setTelegramMenuOpen(false);
-          }, 180);
+          channelSoonTimeoutRef.current = window.setTimeout(() => {
+            setChannelSoonVisible(false);
+          }, 1800);
         };
 
         const handleLanguageChange = (nextLang) => {
@@ -515,7 +521,7 @@
           }
           langTimeoutRef.current = window.setTimeout(() => {
             setPrevLang(null);
-          }, 500);
+          }, 680);
         };
 
         const renderAnimatedText = (getText, className = '') => {
@@ -635,30 +641,24 @@
         const renderLinkItem = (social) => {
           const IconComponent = social.icon;
 
-          const baseCardClasses = `frosted-link-card group relative flex w-full cursor-pointer select-none items-center justify-between overflow-hidden rounded-xl sm:rounded-2xl border px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.012] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 ${
+          const baseCardClasses = `frosted-link-card group relative flex w-full cursor-pointer select-none items-center justify-between overflow-hidden rounded-xl sm:rounded-2xl border px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.012] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 ${
             isDark
-              ? 'border-white/[0.11] bg-white/[0.06] text-slate-100'
-              : 'border-white/80 bg-white/55 text-slate-900'
+              ? 'border-white/[0.12] bg-white/[0.06] text-slate-100'
+              : 'border-slate-900/[0.11] bg-white/58 text-slate-900'
           }`;
 
-          // Bare icon without background badge, preserving saturated brand contrast on hover
           const getIconWrapperClasses = (forceActive = false) =>
-            `flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            `flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center transform-gpu transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               forceActive
-                ? 'scale-105 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.28)]'
+                ? 'scale-[1.04] text-white'
                 : isDark
-                  ? 'text-white group-hover:scale-105 group-hover:text-white group-hover:drop-shadow-[0_1px_4px_rgba(0,0,0,0.28)]'
-                  : 'text-slate-900 group-hover:scale-105 group-hover:text-white group-hover:drop-shadow-[0_1px_4px_rgba(0,0,0,0.28)]'
+                  ? 'text-white group-hover:scale-[1.04] group-hover:text-white'
+                  : 'text-slate-900 group-hover:scale-[1.04] group-hover:text-white'
             }`;
 
           if (social.id === 'telegram') {
             return (
-              <div
-                key={social.id}
-                onMouseEnter={handleTelegramEnter}
-                onMouseLeave={handleTelegramLeave}
-                className="relative flex flex-col"
-              >
+              <div key={social.id} className="relative flex flex-col">
                 <div
                   role="button"
                   tabIndex={0}
@@ -678,7 +678,7 @@
                   <div
                     aria-hidden="true"
                     style={social.bgStyle}
-                    className={`pointer-events-none absolute inset-0 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`pointer-events-none absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       telegramMenuOpen
                         ? 'opacity-100 scale-100'
                         : 'opacity-0 scale-[1.02] group-hover:opacity-100 group-hover:scale-100'
@@ -692,7 +692,7 @@
 
                     <div className="flex min-w-0 flex-col text-left">
                       <span
-                        className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-200 ${
+                        className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           telegramMenuOpen
                             ? 'text-white'
                             : isDark
@@ -703,7 +703,7 @@
                         {social.name}
                       </span>
                       <span
-                        className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-200 ${
+                        className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           telegramMenuOpen
                             ? 'text-white/95'
                             : isDark
@@ -717,25 +717,26 @@
                   </div>
 
                   <div
-                    className={`relative z-10 ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-200 ${
+                    className={`relative z-10 ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       telegramMenuOpen
                         ? 'border-white/25 bg-black/15 text-white'
                         : isDark
-                          ? 'border-white/[0.1] bg-white/[0.07] text-slate-300 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
-                          : 'border-slate-900/[0.08] bg-slate-900/[0.05] text-slate-700 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
+                          ? 'border-white/[0.11] bg-white/[0.07] text-slate-300 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
+                          : 'border-slate-900/[0.11] bg-slate-900/[0.05] text-slate-700 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
                     }`}
                   >
                     <Icons.ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         telegramMenuOpen ? 'rotate-180' : 'rotate-0'
                       }`}
                     />
                   </div>
                 </div>
 
+                {/* Collapsible submenu: strictly 0px height and no margin when closed */}
                 <div
                   aria-hidden={!telegramMenuOpen}
-                  className={`grid transition-[grid-template-rows,opacity,margin] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`grid overflow-hidden transition-[grid-template-rows,opacity,margin] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     telegramMenuOpen
                       ? 'mt-1.5 grid-rows-[1fr] opacity-100'
                       : 'mt-0 grid-rows-[0fr] opacity-0 pointer-events-none'
@@ -743,27 +744,27 @@
                 >
                   <div className="overflow-hidden">
                     <div
-                      className={`grid grid-cols-2 gap-1.5 rounded-xl sm:rounded-2xl border p-1.5 backdrop-blur-md transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`grid grid-cols-2 gap-1.5 rounded-xl sm:rounded-2xl border p-1.5 backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         telegramMenuOpen
                           ? 'translate-y-0 scale-100'
                           : '-translate-y-2 scale-[0.97]'
                       } ${
                         isDark
-                          ? 'border-sky-300/15 bg-[#081526]/82 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.65)]'
-                          : 'border-white/85 bg-white/75 shadow-[0_12px_26px_-6px_rgba(14,116,144,0.16)]'
+                          ? 'border-white/[0.12] bg-[#081526]/82 shadow-[0_12px_28px_-6px_rgba(0,0,0,0.65)]'
+                          : 'border-slate-900/[0.11] bg-white/75 shadow-[0_12px_26px_-6px_rgba(14,116,144,0.16)]'
                       }`}
                     >
                       <a
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group/opt flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border px-2.5 py-2 text-[11.5px] sm:text-[12px] font-semibold transition-all duration-250 active:scale-[0.97] ${
+                        className={`group/opt flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border px-2.5 py-2 text-[11.5px] sm:text-[12px] font-semibold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] ${
                           isDark
-                            ? 'border-white/[0.08] bg-white/[0.06] text-slate-100 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.4)]'
-                            : 'border-sky-900/[0.08] bg-white/70 text-slate-800 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.35)]'
+                            ? 'border-white/[0.1] bg-white/[0.06] text-slate-100 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.4)]'
+                            : 'border-slate-900/[0.1] bg-white/70 text-slate-800 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.35)]'
                         }`}
                       >
-                        <Icons.Send className="h-3.5 w-3.5 shrink-0 transition-transform duration-250 group-hover/opt:translate-x-0.5 group-hover/opt:-translate-y-0.5" />
+                        <Icons.Send className="h-3.5 w-3.5 shrink-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/opt:translate-x-[0.6px] group-hover/opt:-translate-y-[0.6px]" />
                         <span className="truncate">
                           {renderAnimatedText(
                             (l) => PROFILE_CONFIG.translations[l].telegramDirect
@@ -771,23 +772,32 @@
                         </span>
                       </a>
 
-                      <a
-                        href={social.channelUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`group/opt flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border px-2.5 py-2 text-[11.5px] sm:text-[12px] font-semibold transition-all duration-250 active:scale-[0.97] ${
-                          isDark
-                            ? 'border-white/[0.08] bg-white/[0.06] text-slate-100 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.4)]'
-                            : 'border-sky-900/[0.08] bg-white/70 text-slate-800 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.35)]'
+                      <button
+                        type="button"
+                        onClick={handleTelegramChannelClick}
+                        className={`group/opt relative flex w-full cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-lg sm:rounded-xl border px-2.5 py-2 text-[11.5px] sm:text-[12px] font-semibold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] ${
+                          channelSoonVisible
+                            ? 'border-[#26A5E4] bg-[#26A5E4] text-white shadow-[0_4px_14px_rgba(38,165,228,0.4)]'
+                            : isDark
+                              ? 'border-white/[0.1] bg-white/[0.06] text-slate-100 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.4)]'
+                              : 'border-slate-900/[0.1] bg-white/70 text-slate-800 hover:border-[#26A5E4] hover:bg-[#26A5E4] hover:text-white hover:shadow-[0_4px_14px_rgba(38,165,228,0.35)]'
                         }`}
                       >
-                        <Icons.Radio className="h-3.5 w-3.5 shrink-0 transition-transform duration-250 group-hover/opt:scale-110" />
+                        <Icons.Radio
+                          className={`h-3.5 w-3.5 shrink-0 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            channelSoonVisible ? 'opacity-90' : 'opacity-100'
+                          }`}
+                        />
                         <span className="truncate">
-                          {renderAnimatedText(
-                            (l) => PROFILE_CONFIG.translations[l].telegramChannel
-                          )}
+                          {channelSoonVisible
+                            ? renderAnimatedText(
+                                (l) => PROFILE_CONFIG.translations[l].soonBadge
+                              )
+                            : renderAnimatedText(
+                                (l) => PROFILE_CONFIG.translations[l].telegramChannel
+                              )}
                         </span>
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -815,7 +825,7 @@
                 <div
                   aria-hidden="true"
                   style={social.bgStyle}
-                  className="pointer-events-none absolute inset-0 scale-[1.02] opacity-0 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 scale-[1.02] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100"
                 />
 
                 <div className="relative z-10 flex min-w-0 items-center gap-3 sm:gap-3.5">
@@ -825,14 +835,14 @@
 
                   <div className="flex min-w-0 flex-col text-left">
                     <span
-                      className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-200 group-hover:text-white ${
+                      className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white ${
                         isDark ? 'text-slate-100' : 'text-slate-900'
                       }`}
                     >
                       {social.name}
                     </span>
                     <span
-                      className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-200 group-hover:text-white/95 ${
+                      className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white/95 ${
                         isDark ? 'text-slate-300/80' : 'text-slate-600'
                       }`}
                     >
@@ -850,22 +860,22 @@
                     onKeyDown={(e) => e.stopPropagation()}
                     title={t.discordOpenAria}
                     aria-label={t.discordOpenAria}
-                    className={`flex h-8 w-8 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-200 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white hover:!bg-black/25 ${
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white hover:!bg-black/25 ${
                       isDark
-                        ? 'border-white/[0.1] bg-white/[0.07] text-slate-300'
-                        : 'border-slate-900/[0.08] bg-slate-900/[0.05] text-slate-700'
+                        ? 'border-white/[0.11] bg-white/[0.07] text-slate-300'
+                        : 'border-slate-900/[0.11] bg-slate-900/[0.05] text-slate-700'
                     }`}
                   >
-                    <Icons.ExternalLink className="h-3.5 w-3.5" />
+                    <Icons.ExternalLink className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[0.6px] group-hover:-translate-y-[0.6px]" />
                   </a>
 
                   <div className="relative">
                     <div
                       aria-live="polite"
-                      className={`pointer-events-none absolute -top-8 right-0 z-30 whitespace-nowrap rounded-lg border border-sky-200/25 bg-[#0a1628]/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-sky-100 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`pointer-events-none absolute -top-7 right-0 z-30 whitespace-nowrap rounded-lg border border-sky-200/25 bg-[#0a1628]/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-sky-100 shadow-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         discordCopied
-                          ? 'translate-y-0 scale-100 opacity-100'
-                          : 'translate-y-1.5 scale-90 opacity-0'
+                          ? 'translate-y-0 opacity-100'
+                          : 'translate-y-1 opacity-0'
                       }`}
                     >
                       {renderAnimatedText(
@@ -874,26 +884,24 @@
                     </div>
 
                     <div
-                      className={`relative flex h-8 w-8 items-center justify-center rounded-lg sm:rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`relative flex h-8 w-8 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         discordCopied
-                          ? 'scale-105 border-emerald-300/50 bg-emerald-500/35 text-emerald-100'
+                          ? 'border-emerald-300/50 bg-emerald-500/30 text-emerald-100'
                           : isDark
-                            ? 'border-white/[0.1] bg-white/[0.07] text-slate-300 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
-                            : 'border-slate-900/[0.08] bg-slate-900/[0.05] text-slate-700 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
+                            ? 'border-white/[0.11] bg-white/[0.07] text-slate-300 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
+                            : 'border-slate-900/[0.11] bg-slate-900/[0.05] text-slate-700 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white'
                       }`}
                     >
                       <Icons.Copy
-                        className={`absolute h-3.5 w-3.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`absolute h-3.5 w-3.5 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           discordCopied
-                            ? 'rotate-12 scale-50 opacity-0'
-                            : 'rotate-0 scale-100 opacity-100'
+                            ? 'opacity-0 scale-95'
+                            : 'opacity-85 group-hover:opacity-100 group-hover:scale-[1.03]'
                         }`}
                       />
                       <Icons.Check
-                        className={`absolute h-3.5 w-3.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          discordCopied
-                            ? 'rotate-0 scale-100 opacity-100'
-                            : '-rotate-12 scale-50 opacity-0'
+                        className={`absolute h-3.5 w-3.5 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          discordCopied ? 'opacity-100' : 'opacity-0'
                         }`}
                       />
                     </div>
@@ -915,7 +923,7 @@
               <div
                 aria-hidden="true"
                 style={social.bgStyle}
-                className="pointer-events-none absolute inset-0 scale-[1.02] opacity-0 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 scale-[1.02] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100"
               />
 
               <div className="relative z-10 flex min-w-0 items-center gap-3 sm:gap-3.5">
@@ -925,14 +933,14 @@
 
                 <div className="flex min-w-0 flex-col text-left">
                   <span
-                    className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-200 group-hover:text-white ${
+                    className={`truncate text-[13.5px] sm:text-[14.5px] font-semibold leading-tight tracking-wide transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white ${
                       isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}
                   >
                     {social.name}
                   </span>
                   <span
-                    className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-200 group-hover:text-white/95 ${
+                    className={`h-[14px] sm:h-[15px] overflow-hidden truncate text-[11px] sm:text-[11.5px] leading-[14px] sm:leading-[15px] transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white/95 ${
                       isDark ? 'text-slate-300/80' : 'text-slate-600'
                     }`}
                   >
@@ -942,13 +950,13 @@
               </div>
 
               <div
-                className={`relative z-10 ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-200 group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white ${
+                className={`relative z-10 ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-white/25 group-hover:bg-black/15 group-hover:text-white ${
                   isDark
-                    ? 'border-white/[0.1] bg-white/[0.07] text-slate-300'
-                    : 'border-slate-900/[0.08] bg-slate-900/[0.05] text-slate-700'
+                    ? 'border-white/[0.11] bg-white/[0.07] text-slate-300'
+                    : 'border-slate-900/[0.11] bg-slate-900/[0.05] text-slate-700'
                 }`}
               >
-                <Icons.ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <Icons.ExternalLink className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[0.6px] group-hover:-translate-y-[0.6px]" />
               </div>
             </a>
           );
@@ -956,7 +964,7 @@
 
         return (
           <div
-            className={`relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip px-3.5 sm:px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip px-3.5 sm:px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] transition-colors duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isDark
                 ? 'bg-[#020408] text-slate-100 selection:bg-sky-400/35 selection:text-white'
                 : 'bg-[#e6eef7] text-slate-900 selection:bg-sky-600/20 selection:text-slate-950'
@@ -986,11 +994,11 @@
               }
 
               .lang-text-in {
-                animation: langTextFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                animation: langTextFadeIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
               }
 
               .lang-text-out {
-                animation: langTextFadeOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                animation: langTextFadeOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
               }
 
               .frosted-link-card {
@@ -1012,7 +1020,7 @@
               }
 
               .frosted-link-card:active {
-                transition-duration: 0.12s;
+                transition-duration: 0.16s;
               }
 
               @keyframes geminiFlowOne {
@@ -1081,22 +1089,22 @@
               .gemini-blob-1 {
                 will-change: transform;
                 backface-visibility: hidden;
-                animation: geminiFlowOne 11s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                animation: geminiFlowOne 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
               }
               .gemini-blob-2 {
                 will-change: transform;
                 backface-visibility: hidden;
-                animation: geminiFlowTwo 12.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                animation: geminiFlowTwo 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
               }
               .gemini-blob-3 {
                 will-change: transform;
                 backface-visibility: hidden;
-                animation: geminiFlowThree 10s ease-in-out infinite;
+                animation: geminiFlowThree 15s ease-in-out infinite;
               }
               .gemini-blob-4 {
                 will-change: transform;
                 backface-visibility: hidden;
-                animation: geminiFlowFour 14s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                animation: geminiFlowFour 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
               }
             `}</style>
 
@@ -1105,7 +1113,7 @@
               className="gemini-aurora-stage pointer-events-none fixed inset-0 z-0 overflow-hidden"
             >
               <div
-                className={`gemini-blob-1 absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-2xl transition-opacity duration-700 ${
+                className={`gemini-blob-1 absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-55' : 'opacity-95'
                 }`}
                 style={{
@@ -1116,7 +1124,7 @@
               />
 
               <div
-                className={`gemini-blob-2 absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-2xl transition-opacity duration-700 ${
+                className={`gemini-blob-2 absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-70' : 'opacity-90'
                 }`}
                 style={{
@@ -1127,7 +1135,7 @@
               />
 
               <div
-                className={`gemini-blob-3 absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-2xl transition-opacity duration-700 ${
+                className={`gemini-blob-3 absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-35' : 'opacity-90'
                 }`}
                 style={{
@@ -1138,7 +1146,7 @@
               />
 
               <div
-                className={`gemini-blob-4 absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-2xl transition-opacity duration-700 ${
+                className={`gemini-blob-4 absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-75' : 'opacity-90'
                 }`}
                 style={{
@@ -1149,40 +1157,40 @@
               />
 
               <div
-                className={`absolute inset-0 transition-opacity duration-700 ${
+                className={`absolute inset-0 transition-opacity duration-900 ${
                   isDark ? 'opacity-100' : 'opacity-0'
                 } bg-[radial-gradient(circle_at_center,rgba(2,4,8,0.32)_0%,rgba(2,4,8,0.90)_100%)]`}
               />
               <div
-                className={`absolute inset-0 transition-opacity duration-700 ${
+                className={`absolute inset-0 transition-opacity duration-900 ${
                   isDark ? 'opacity-0' : 'opacity-100'
                 } bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.12)_0%,rgba(198,216,236,0.58)_100%)]`}
               />
             </div>
 
             <main
-              className={`relative z-10 w-[min(100%,400px)] sm:w-[min(100%,416px)] shrink-0 rounded-[28px] sm:rounded-[32px] border p-4 sm:p-5 backdrop-blur-xl transition-colors duration-500 ${
+              className={`relative z-10 w-[min(100%,400px)] sm:w-[min(100%,416px)] shrink-0 rounded-[28px] sm:rounded-[32px] border p-4 sm:p-5 backdrop-blur-xl transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isDark
                   ? 'border-white/[0.12] bg-[#060b16]/68 shadow-[0_28px_70px_-12px_rgba(0,0,0,0.88)]'
-                  : 'border-white/85 bg-white/62 shadow-[0_28px_70px_-12px_rgba(14,116,144,0.16)]'
+                  : 'border-slate-900/[0.11] bg-white/62 shadow-[0_28px_70px_-12px_rgba(14,116,144,0.16)]'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div
                   role="group"
                   aria-label="Theme switcher"
-                  className={`relative inline-grid grid-cols-2 items-center rounded-full border p-0.5 backdrop-blur-md transition-colors duration-300 ${
+                  className={`relative inline-grid grid-cols-2 items-center rounded-full border p-0.5 backdrop-blur-md transition-colors duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isDark
-                      ? 'border-sky-200/15 bg-slate-950/50'
-                      : 'border-sky-900/12 bg-white/65 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]'
+                      ? 'border-white/[0.12] bg-slate-950/50'
+                      : 'border-slate-900/[0.11] bg-white/65 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]'
                   }`}
                 >
                   <div
                     aria-hidden="true"
                     style={{
-                      transition: 'transform 520ms cubic-bezier(0.32, 0.72, 0, 1)',
+                      transition: 'transform 680ms cubic-bezier(0.32, 0.72, 0, 1)',
                     }}
-                    className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full will-change-transform transition-colors duration-300 ${
+                    className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full will-change-transform transition-colors duration-450 ${
                       !isDark ? 'translate-x-full' : 'translate-x-0'
                     } ${
                       isDark
@@ -1196,14 +1204,14 @@
                     aria-pressed={isDark}
                     aria-label={t.themeDarkAria}
                     title={t.themeDarkAria}
-                    className={`relative z-10 flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 active:scale-90 ${
+                    className={`relative z-10 flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-350 active:scale-90 ${
                       isDark
                         ? 'text-sky-100'
                         : 'text-slate-600/80 hover:bg-sky-500/10 hover:text-sky-900'
                     }`}
                   >
                     <Icons.Moon
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      className={`h-3.5 w-3.5 transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isDark ? 'rotate-0 scale-100' : '-rotate-45 scale-90'
                       }`}
                     />
@@ -1214,14 +1222,14 @@
                     aria-pressed={!isDark}
                     aria-label={t.themeLightAria}
                     title={t.themeLightAria}
-                    className={`relative z-10 flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 active:scale-90 ${
+                    className={`relative z-10 flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-350 active:scale-90 ${
                       !isDark
                         ? 'text-sky-700'
                         : 'text-slate-300/75 hover:bg-sky-400/10 hover:text-white'
                     }`}
                   >
                     <Icons.Sun
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      className={`h-3.5 w-3.5 transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         !isDark ? 'rotate-0 scale-100' : 'rotate-90 scale-90'
                       }`}
                     />
@@ -1231,18 +1239,18 @@
                 <div
                   role="group"
                   aria-label="Language switcher"
-                  className={`relative inline-grid grid-cols-2 items-center rounded-full border p-0.5 backdrop-blur-md transition-colors duration-300 ${
+                  className={`relative inline-grid grid-cols-2 items-center rounded-full border p-0.5 backdrop-blur-md transition-colors duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isDark
-                      ? 'border-sky-200/15 bg-slate-950/50'
-                      : 'border-sky-900/12 bg-white/65 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]'
+                      ? 'border-white/[0.12] bg-slate-950/50'
+                      : 'border-slate-900/[0.11] bg-white/65 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]'
                   }`}
                 >
                   <div
                     aria-hidden="true"
                     style={{
-                      transition: 'transform 520ms cubic-bezier(0.32, 0.72, 0, 1)',
+                      transition: 'transform 680ms cubic-bezier(0.32, 0.72, 0, 1)',
                     }}
-                    className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full will-change-transform transition-colors duration-300 ${
+                    className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full will-change-transform transition-colors duration-450 ${
                       lang === 'ru' ? 'translate-x-full' : 'translate-x-0'
                     } ${
                       isDark
@@ -1254,7 +1262,7 @@
                     type="button"
                     onClick={() => handleLanguageChange('en')}
                     aria-pressed={lang === 'en'}
-                    className={`relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wider transition-colors duration-200 active:scale-95 ${
+                    className={`relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wider transition-colors duration-350 active:scale-95 ${
                       lang === 'en'
                         ? isDark
                           ? 'text-sky-100'
@@ -1270,7 +1278,7 @@
                     type="button"
                     onClick={() => handleLanguageChange('ru')}
                     aria-pressed={lang === 'ru'}
-                    className={`relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wider transition-colors duration-200 active:scale-95 ${
+                    className={`relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wider transition-colors duration-350 active:scale-95 ${
                       lang === 'ru'
                         ? isDark
                           ? 'text-sky-100'
@@ -1288,10 +1296,10 @@
               <header className="flex flex-col items-center text-center -mt-2 sm:-mt-3">
                 <div className="mb-2.5 sm:mb-3">
                   <div
-                    className={`group/avatar h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-full shadow-inner transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06] ${
+                    className={`group/avatar h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-full shadow-inner transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06] ${
                       isDark
                         ? 'bg-slate-950/70 ring-1 ring-sky-200/25'
-                        : 'bg-white/80 ring-2 ring-white shadow-[0_8px_20px_rgba(14,116,144,0.14)]'
+                        : 'bg-white/80 ring-1 ring-slate-900/15 shadow-[0_8px_20px_rgba(14,116,144,0.12)]'
                     }`}
                   >
                     {PROFILE_CONFIG.avatarUrl && !avatarError ? (
@@ -1322,7 +1330,7 @@
                 </div>
 
                 <h1
-                  className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-300 ${
+                  className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-450 ${
                     isDark ? 'text-white drop-shadow-sm' : 'text-slate-900'
                   }`}
                 >
@@ -1334,26 +1342,35 @@
                     type="button"
                     onClick={handleCopyHandle}
                     title={t.copiedBadge}
-                    className={`group/handle inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] sm:text-xs font-medium tracking-wide transition-colors duration-200 active:scale-95 ${
+                    className={`group/handle inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] sm:text-xs font-medium tracking-wide transition-colors duration-350 active:scale-95 ${
                       isDark
                         ? 'text-sky-300/90 hover:bg-sky-400/15 hover:text-sky-200'
                         : 'text-sky-700 hover:bg-sky-500/15 hover:text-sky-950'
                     }`}
                   >
                     <span>{PROFILE_CONFIG.handle}</span>
-                    {handleCopied ? (
-                      <Icons.Check className="h-3 w-3 text-emerald-500" />
-                    ) : (
-                      <Icons.Copy className="h-3 w-3 opacity-65 transition-opacity duration-200 group-hover/handle:opacity-100" />
-                    )}
+                    <span className="relative inline-flex h-3 w-3 items-center justify-center">
+                      <Icons.Copy
+                        className={`absolute h-3 w-3 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          handleCopied
+                            ? 'opacity-0 scale-95'
+                            : 'opacity-70 group-hover/handle:opacity-100 group-hover/handle:scale-[1.03]'
+                        }`}
+                      />
+                      <Icons.Check
+                        className={`absolute h-3 w-3 text-emerald-500 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          handleCopied ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                    </span>
                   </button>
 
                   <div
                     aria-live="polite"
-                    className={`pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded-lg border border-sky-200/25 bg-[#0a1628]/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-sky-100 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded-lg border border-sky-200/25 bg-[#0a1628]/95 px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-sky-100 shadow-lg transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       handleCopied
-                        ? 'translate-y-0 scale-100 opacity-100'
-                        : 'translate-y-1.5 scale-90 opacity-0'
+                        ? 'translate-y-0 opacity-100'
+                        : 'translate-y-1 opacity-0'
                     }`}
                   >
                     {renderAnimatedText(
@@ -1363,7 +1380,7 @@
                 </div>
 
                 <p
-                  className={`mt-1.5 sm:mt-2 flex w-full max-w-none min-h-[2.75rem] sm:min-h-[2.85rem] items-center justify-center px-0.5 sm:px-1 text-[12.5px] sm:text-[13px] leading-snug sm:leading-relaxed transition-colors duration-300 ${
+                  className={`mt-1.5 sm:mt-2 flex w-full max-w-none min-h-[2.75rem] sm:min-h-[2.85rem] items-center justify-center px-0.5 sm:px-1 text-[12.5px] sm:text-[13px] leading-snug sm:leading-relaxed transition-colors duration-450 ${
                     isDark ? 'text-slate-200/90' : 'text-slate-600'
                   }`}
                 >
@@ -1385,11 +1402,13 @@
                         opacity: isExpanded ? 1 : 0,
                         willChange: isAnimating ? 'height, opacity' : 'auto',
                         transition:
-                          'height 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms cubic-bezier(0.22, 1, 0.36, 1)',
+                          'height 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 540ms cubic-bezier(0.22, 1, 0.36, 1)',
                       }}
                       className={`${
                         isAnimating || !isExpanded ? 'overflow-hidden' : 'overflow-visible'
-                      } ${!isExpanded ? 'pointer-events-none' : ''}`}
+                      } ${!isExpanded ? 'pointer-events-none' : ''} ${
+                        !isExpanded && !isAnimating ? 'invisible' : 'visible'
+                      }`}
                     >
                       <div
                         ref={drawerContentRef}
@@ -1400,10 +1419,10 @@
                             key={social.id}
                             style={{
                               willChange: isAnimating ? 'transform, opacity' : 'auto',
-                              transition: `transform 480ms cubic-bezier(0.22, 1, 0.36, 1) ${
-                                isExpanded ? idx * 36 : (extraLinks.length - 1 - idx) * 20
-                              }ms, opacity 380ms cubic-bezier(0.22, 1, 0.36, 1) ${
-                                isExpanded ? idx * 36 : 0
+                              transition: `transform 640ms cubic-bezier(0.22, 1, 0.36, 1) ${
+                                isExpanded ? idx * 48 : (extraLinks.length - 1 - idx) * 28
+                              }ms, opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) ${
+                                isExpanded ? idx * 48 : 0
                               }ms`,
                               transform: isExpanded
                                 ? 'translate3d(0, 0, 0)'
@@ -1423,10 +1442,10 @@
                         onClick={handleToggleDrawer}
                         aria-expanded={isExpanded}
                         style={{ '--brand-glow': 'rgba(56, 189, 248, 0.28)' }}
-                        className={`frosted-link-card mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl sm:rounded-2xl border px-4 py-2 sm:py-2.5 text-[13px] sm:text-[13.5px] font-medium backdrop-blur-md transition-all duration-250 hover:scale-[1.012] active:scale-[0.99] ${
+                        className={`frosted-link-card mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl sm:rounded-2xl border px-4 py-2 sm:py-2.5 text-[13px] sm:text-[13.5px] font-medium backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.012] active:scale-[0.99] ${
                           isDark
-                            ? 'border-white/[0.11] bg-white/[0.07] text-sky-50 hover:border-sky-300/30 hover:bg-sky-400/15 hover:text-white'
-                            : 'border-white/80 bg-white/60 text-slate-800 hover:border-sky-400/40 hover:bg-sky-500/15 hover:text-sky-950'
+                            ? 'border-white/[0.12] bg-white/[0.07] text-sky-50 hover:border-sky-300/30 hover:bg-sky-400/15 hover:text-white'
+                            : 'border-slate-900/[0.11] bg-white/60 text-slate-800 hover:border-sky-400/40 hover:bg-sky-500/15 hover:text-sky-950'
                         }`}
                       >
                         <span className="inline-flex items-center gap-1.5">
@@ -1437,7 +1456,7 @@
                           )}
                           <Icons.ChevronDown
                             style={{
-                              transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
+                              transition: 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1)',
                             }}
                             className={`h-4 w-4 ${
                               isExpanded ? 'rotate-180' : 'rotate-0'
@@ -1450,14 +1469,19 @@
                 )}
               </nav>
 
-              <footer className="mt-3.5 sm:mt-4 text-center">
-                <p
-                  className={`text-[10.5px] sm:text-[11.5px] font-normal tracking-wide transition-colors duration-300 ${
-                    isDark ? 'text-sky-100/50' : 'text-slate-600/75'
-                  }`}
-                >
-                  {renderAnimatedText((l) => PROFILE_CONFIG.translations[l].copyright)}
-                </p>
+              <footer
+                className={`mt-4 sm:mt-5 flex items-center justify-between px-1.5 text-[10.5px] sm:text-[11px] font-medium tracking-wide select-none transition-colors duration-450 ${
+                  isDark ? 'text-slate-400/55' : 'text-slate-500/75'
+                }`}
+              >
+                <span>Project Frosty</span>
+
+                <span>
+                  © 2027{' '}
+                  {renderAnimatedText(
+                    (l) => PROFILE_CONFIG.translations[l].rightsReserved
+                  )}
+                </span>
               </footer>
             </main>
           </div>
