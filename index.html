@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Frosty</title>
-    <!-- Standalone link chain SVG favicon without background box, muted frosty slate-blue gradient -->
+    <title>Frosty</title>
+    <!-- LinkChain icon matching footer with soft sky-to-ocean gradient -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='ice' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%233b6e9c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23ice)' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 19.5a5.5 5.5 0 0 0 7.8.5l3.2-3.2a5.5 5.5 0 0 0-7.8-7.8l-1.8 1.8'/%3E%3Cpath d='M19.5 12.5a5.5 5.5 0 0 0-7.8-.5l-3.2 3.2a5.5 5.5 0 0 0 7.8 7.8l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/g%3E%3C/svg%3E"
     />
 
     <!-- Tailwind CSS -->
@@ -40,6 +40,7 @@
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         background-color: #020408;
         overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
@@ -140,6 +141,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
             <circle cx="12" cy="12" r="2" />
             <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+          </svg>
+        ),
+        LinkChain: (props) => (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" {...props}>
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
         ),
       };
@@ -324,11 +331,10 @@
         const handleCopyTimeoutRef = useRef(null);
         const channelSoonTimeoutRef = useRef(null);
         const langTimeoutRef = useRef(null);
-        const scrollRafRef = useRef(null);
-        const expandedAtRef = useRef(0);
-        const collapsedAtRef = useRef(0);
         const drawerContentRef = useRef(null);
         const [drawerHeight, setDrawerHeight] = useState(0);
+        const scrollAccumulatorRef = useRef(0);
+        const lastWheelTimeRef = useRef(0);
 
         const t = PROFILE_CONFIG.translations[lang];
         const primaryLinks = SOCIAL_LINKS.slice(0, DEFAULT_VISIBLE_COUNT);
@@ -336,24 +342,63 @@
         const hiddenCount = extraLinks.length;
 
         useEffect(() => {
+          const el = drawerContentRef.current;
+          if (!el) return;
+
           const updateHeight = () => {
-            if (drawerContentRef.current) {
-              setDrawerHeight(drawerContentRef.current.scrollHeight);
-            }
+            setDrawerHeight(el.scrollHeight);
           };
+
           updateHeight();
-          const node = drawerContentRef.current;
+
           let observer;
-          if (node && typeof ResizeObserver !== 'undefined') {
+          if (typeof ResizeObserver !== 'undefined') {
             observer = new ResizeObserver(updateHeight);
-            observer.observe(node);
+            observer.observe(el);
           }
-          window.addEventListener('resize', updateHeight, { passive: true });
+
+          window.addEventListener('resize', updateHeight);
           return () => {
             if (observer) observer.disconnect();
             window.removeEventListener('resize', updateHeight);
           };
         }, [lang, telegramMenuOpen]);
+
+        useEffect(() => {
+          const handleWheel = (e) => {
+            // Disabled on mobile viewports (< 640px)
+            if (window.innerWidth < 640 || isAnimating) return;
+
+            const now = Date.now();
+            if (now - lastWheelTimeRef.current > 240) {
+              scrollAccumulatorRef.current = 0;
+            }
+            lastWheelTimeRef.current = now;
+            scrollAccumulatorRef.current += e.deltaY;
+
+            const threshold = 90;
+            if (scrollAccumulatorRef.current > threshold && !isExpanded) {
+              scrollAccumulatorRef.current = 0;
+              setIsAnimating(true);
+              setIsExpanded(true);
+              if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
+              animationTimeoutRef.current = window.setTimeout(() => {
+                setIsAnimating(false);
+              }, 640);
+            } else if (scrollAccumulatorRef.current < -threshold && isExpanded) {
+              scrollAccumulatorRef.current = 0;
+              setIsAnimating(true);
+              setIsExpanded(false);
+              if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
+              animationTimeoutRef.current = window.setTimeout(() => {
+                setIsAnimating(false);
+              }, 640);
+            }
+          };
+
+          window.addEventListener('wheel', handleWheel, { passive: true });
+          return () => window.removeEventListener('wheel', handleWheel);
+        }, [isExpanded, isAnimating]);
 
         useEffect(() => {
           return () => {
@@ -362,141 +407,8 @@
             if (handleCopyTimeoutRef.current) clearTimeout(handleCopyTimeoutRef.current);
             if (channelSoonTimeoutRef.current) clearTimeout(channelSoonTimeoutRef.current);
             if (langTimeoutRef.current) clearTimeout(langTimeoutRef.current);
-            if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
           };
         }, []);
-
-        useEffect(() => {
-          let touchStartY = 0;
-
-          const triggerAutoExpand = () => {
-            if (isExpanded) return;
-            if (Date.now() - collapsedAtRef.current < 680) return;
-            expandedAtRef.current = Date.now();
-            setIsAnimating(true);
-            setIsExpanded(true);
-            if (animationTimeoutRef.current) {
-              clearTimeout(animationTimeoutRef.current);
-            }
-            animationTimeoutRef.current = window.setTimeout(() => {
-              setIsAnimating(false);
-            }, 640);
-          };
-
-          const triggerAutoCollapse = () => {
-            if (!isExpanded) return;
-            if (Date.now() - expandedAtRef.current < 680) return;
-            collapsedAtRef.current = Date.now();
-            setIsAnimating(true);
-            setIsExpanded(false);
-            if (animationTimeoutRef.current) {
-              clearTimeout(animationTimeoutRef.current);
-            }
-            animationTimeoutRef.current = window.setTimeout(() => {
-              setIsAnimating(false);
-            }, 640);
-          };
-
-          const handleWheelAuto = (e) => {
-            if (!isExpanded && e.deltaY > 18) {
-              triggerAutoExpand();
-            } else if (isExpanded && e.deltaY < -14 && window.scrollY <= 48) {
-              triggerAutoCollapse();
-            }
-          };
-
-          const handleTouchStart = (e) => {
-            if (e.touches && e.touches.length > 0) {
-              touchStartY = e.touches[0].clientY;
-            }
-          };
-
-          const handleTouchMove = (e) => {
-            if (!e.touches || e.touches.length === 0) return;
-            const deltaY = e.touches[0].clientY - touchStartY;
-            if (!isExpanded && deltaY < -30) {
-              triggerAutoExpand();
-            } else if (isExpanded && deltaY > 28 && window.scrollY <= 48) {
-              triggerAutoCollapse();
-            }
-          };
-
-          window.addEventListener('wheel', handleWheelAuto, { passive: true });
-          window.addEventListener('touchstart', handleTouchStart, { passive: true });
-          window.addEventListener('touchmove', handleTouchMove, { passive: true });
-
-          return () => {
-            window.removeEventListener('wheel', handleWheelAuto);
-            window.removeEventListener('touchstart', handleTouchStart);
-            window.removeEventListener('touchmove', handleTouchMove);
-          };
-        }, [isExpanded]);
-
-        useEffect(() => {
-          let targetY = window.scrollY;
-          let currentY = window.scrollY;
-          let isTicking = false;
-
-          const updateScroll = () => {
-            const maxScroll = Math.max(
-              0,
-              document.documentElement.scrollHeight - window.innerHeight
-            );
-            targetY = Math.max(0, Math.min(maxScroll, targetY));
-            const diff = targetY - currentY;
-            if (Math.abs(diff) < 0.4) {
-              currentY = targetY;
-              window.scrollTo({ top: currentY, behavior: 'auto' });
-              isTicking = false;
-              return;
-            }
-            currentY += diff * 0.22;
-            window.scrollTo({ top: currentY, behavior: 'auto' });
-            scrollRafRef.current = requestAnimationFrame(updateScroll);
-          };
-
-          const onWheel = (e) => {
-            if (isAnimating) return;
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            if (maxScroll <= 0) return;
-
-            e.preventDefault();
-            if (!isTicking) {
-              currentY = window.scrollY;
-              targetY = currentY;
-            }
-
-            const delta =
-              e.deltaMode === 1
-                ? e.deltaY * 36
-                : e.deltaMode === 2
-                  ? e.deltaY * window.innerHeight
-                  : e.deltaY * 1.15;
-
-            targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
-
-            if (!isTicking) {
-              isTicking = true;
-              scrollRafRef.current = requestAnimationFrame(updateScroll);
-            }
-          };
-
-          const onScrollSync = () => {
-            if (!isTicking) {
-              currentY = window.scrollY;
-              targetY = currentY;
-            }
-          };
-
-          window.addEventListener('wheel', onWheel, { passive: false });
-          window.addEventListener('scroll', onScrollSync, { passive: true });
-
-          return () => {
-            window.removeEventListener('wheel', onWheel);
-            window.removeEventListener('scroll', onScrollSync);
-            if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
-          };
-        }, [isAnimating]);
 
         const handleTelegramChannelClick = (e) => {
           e.preventDefault();
@@ -557,15 +469,7 @@
             clearTimeout(animationTimeoutRef.current);
           }
           setIsAnimating(true);
-          setIsExpanded((prev) => {
-            const next = !prev;
-            if (next) {
-              expandedAtRef.current = Date.now();
-            } else {
-              collapsedAtRef.current = Date.now();
-            }
-            return next;
-          });
+          setIsExpanded((prev) => !prev);
           animationTimeoutRef.current = window.setTimeout(() => {
             setIsAnimating(false);
           }, 640);
@@ -641,10 +545,10 @@
         const renderLinkItem = (social) => {
           const IconComponent = social.icon;
 
-          const baseCardClasses = `frosted-link-card group relative flex w-full cursor-pointer select-none items-center justify-between overflow-hidden rounded-xl sm:rounded-2xl border px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.012] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 ${
+          const baseCardClasses = `frosted-link-card group relative flex w-full cursor-pointer select-none items-center justify-between overflow-hidden rounded-xl sm:rounded-2xl border px-3.5 py-2.5 sm:px-4 sm:py-3 sm:backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:scale-[1.012] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 ${
             isDark
-              ? 'border-white/[0.12] bg-white/[0.06] text-slate-100'
-              : 'border-slate-900/[0.11] bg-white/58 text-slate-900'
+              ? 'border-white/[0.12] bg-white/[0.07] text-slate-100'
+              : 'border-slate-900/[0.11] bg-white/75 sm:bg-white/58 text-slate-900'
           }`;
 
           const getIconWrapperClasses = (forceActive = false) =>
@@ -652,8 +556,8 @@
               forceActive
                 ? 'scale-[1.04] text-white'
                 : isDark
-                  ? 'text-white group-hover:scale-[1.04] group-hover:text-white'
-                  : 'text-slate-900 group-hover:scale-[1.04] group-hover:text-white'
+                  ? 'text-white sm:group-hover:scale-[1.04] sm:group-hover:text-white'
+                  : 'text-slate-900 sm:group-hover:scale-[1.04] sm:group-hover:text-white'
             }`;
 
           if (social.id === 'telegram') {
@@ -1022,98 +926,14 @@
               .frosted-link-card:active {
                 transition-duration: 0.16s;
               }
-
-              @keyframes geminiFlowOne {
-                0% {
-                  transform: translate3d(-10%, -8%, 0) rotate(0deg) scale(1);
-                }
-                25% {
-                  transform: translate3d(26%, 10%, 0) rotate(90deg) scale(1.22);
-                }
-                50% {
-                  transform: translate3d(16%, 30%, 0) rotate(180deg) scale(0.92);
-                }
-                75% {
-                  transform: translate3d(-18%, 18%, 0) rotate(270deg) scale(1.16);
-                }
-                100% {
-                  transform: translate3d(-10%, -8%, 0) rotate(360deg) scale(1);
-                }
-              }
-
-              @keyframes geminiFlowTwo {
-                0% {
-                  transform: translate3d(12%, -10%, 0) rotate(360deg) scale(1.14);
-                }
-                33% {
-                  transform: translate3d(-24%, 16%, 0) rotate(240deg) scale(0.9);
-                }
-                66% {
-                  transform: translate3d(-10%, -24%, 0) rotate(120deg) scale(1.24);
-                }
-                100% {
-                  transform: translate3d(12%, -10%, 0) rotate(0deg) scale(1.14);
-                }
-              }
-
-              @keyframes geminiFlowThree {
-                0% {
-                  transform: translate3d(-14%, 14%, 0) scale(0.95);
-                }
-                35% {
-                  transform: translate3d(24%, -20%, 0) scale(1.26);
-                }
-                70% {
-                  transform: translate3d(14%, 22%, 0) scale(1.05);
-                }
-                100% {
-                  transform: translate3d(-14%, 14%, 0) scale(0.95);
-                }
-              }
-
-              @keyframes geminiFlowFour {
-                0% {
-                  transform: translate3d(16%, 16%, 0) rotate(0deg) scale(1.1);
-                }
-                40% {
-                  transform: translate3d(-22%, -16%, 0) rotate(-140deg) scale(1.26);
-                }
-                75% {
-                  transform: translate3d(10%, -22%, 0) rotate(-260deg) scale(0.92);
-                }
-                100% {
-                  transform: translate3d(16%, 16%, 0) rotate(-360deg) scale(1.1);
-                }
-              }
-
-              .gemini-blob-1 {
-                will-change: transform;
-                backface-visibility: hidden;
-                animation: geminiFlowOne 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-              }
-              .gemini-blob-2 {
-                will-change: transform;
-                backface-visibility: hidden;
-                animation: geminiFlowTwo 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-              }
-              .gemini-blob-3 {
-                will-change: transform;
-                backface-visibility: hidden;
-                animation: geminiFlowThree 15s ease-in-out infinite;
-              }
-              .gemini-blob-4 {
-                will-change: transform;
-                backface-visibility: hidden;
-                animation: geminiFlowFour 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-              }
             `}</style>
 
             <div
               aria-hidden="true"
-              className="gemini-aurora-stage pointer-events-none fixed inset-0 z-0 overflow-hidden"
+              className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
             >
               <div
-                className={`gemini-blob-1 absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-2xl transition-opacity duration-900 ${
+                className={`absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-55' : 'opacity-95'
                 }`}
                 style={{
@@ -1124,7 +944,7 @@
               />
 
               <div
-                className={`gemini-blob-2 absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-2xl transition-opacity duration-900 ${
+                className={`absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-70' : 'opacity-90'
                 }`}
                 style={{
@@ -1135,7 +955,7 @@
               />
 
               <div
-                className={`gemini-blob-3 absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-2xl transition-opacity duration-900 ${
+                className={`absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-35' : 'opacity-90'
                 }`}
                 style={{
@@ -1146,7 +966,7 @@
               />
 
               <div
-                className={`gemini-blob-4 absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-2xl transition-opacity duration-900 ${
+                className={`absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
                   isDark ? 'opacity-75' : 'opacity-90'
                 }`}
                 style={{
@@ -1169,10 +989,10 @@
             </div>
 
             <main
-              className={`relative z-10 w-[min(100%,400px)] sm:w-[min(100%,416px)] shrink-0 rounded-[28px] sm:rounded-[32px] border p-4 sm:p-5 backdrop-blur-xl transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`relative z-10 w-[min(100%,400px)] sm:w-[min(100%,416px)] shrink-0 rounded-[28px] sm:rounded-[32px] border p-4 sm:p-5 backdrop-blur-md sm:backdrop-blur-xl transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isDark
-                  ? 'border-white/[0.12] bg-[#060b16]/68 shadow-[0_28px_70px_-12px_rgba(0,0,0,0.88)]'
-                  : 'border-slate-900/[0.11] bg-white/62 shadow-[0_28px_70px_-12px_rgba(14,116,144,0.16)]'
+                  ? 'border-white/[0.12] bg-[#060b16]/82 sm:bg-[#060b16]/68 shadow-[0_28px_70px_-12px_rgba(0,0,0,0.88)]'
+                  : 'border-slate-900/[0.11] bg-white/82 sm:bg-white/62 shadow-[0_28px_70px_-12px_rgba(14,116,144,0.16)]'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1296,7 +1116,7 @@
               <header className="flex flex-col items-center text-center -mt-2 sm:-mt-3">
                 <div className="mb-2.5 sm:mb-3">
                   <div
-                    className={`group/avatar h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-full shadow-inner transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06] ${
+                    className={`group/avatar h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-full shadow-inner sm:transition-transform sm:duration-500 sm:ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:scale-[1.045] ${
                       isDark
                         ? 'bg-slate-950/70 ring-1 ring-sky-200/25'
                         : 'bg-white/80 ring-1 ring-slate-900/15 shadow-[0_8px_20px_rgba(14,116,144,0.12)]'
@@ -1307,7 +1127,7 @@
                         src={PROFILE_CONFIG.avatarUrl}
                         alt={t.name}
                         onError={() => setAvatarError(true)}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover sm:transition-transform sm:duration-500 sm:ease-[cubic-bezier(0.22,1,0.36,1)] sm:group-hover/avatar:scale-[1.03]"
                       />
                     ) : (
                       <div
@@ -1474,7 +1294,10 @@
                   isDark ? 'text-slate-400/55' : 'text-slate-500/75'
                 }`}
               >
-                <span>Project Frosty</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Icons.LinkChain className="h-3 w-3 shrink-0 opacity-85" />
+                  <span>Frosty</span>
+                </span>
 
                 <span>
                   © 2027{' '}
