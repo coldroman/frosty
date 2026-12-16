@@ -49,6 +49,62 @@ body {
   animation: langTextFadeOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes frostDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(55px, 36px, 0) scale(1.07);
+  }
+}
+
+@keyframes frostDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-60px, 44px, 0) scale(1.06);
+  }
+}
+
+@keyframes frostDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, -42px, 0) scale(1.08);
+  }
+}
+
+@keyframes frostDriftD {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50px, -38px, 0) scale(1.05);
+  }
+}
+
+/* Background motion enabled ONLY on desktop/tablet (>= 640px); strictly static on mobile */
+@media (min-width: 640px) {
+  .bg-orb-1 {
+    animation: frostDriftA 11s ease-in-out infinite;
+    will-change: transform;
+  }
+  .bg-orb-2 {
+    animation: frostDriftB 13s ease-in-out infinite;
+    will-change: transform;
+  }
+  .bg-orb-3 {
+    animation: frostDriftC 12s ease-in-out infinite;
+    will-change: transform;
+  }
+  .bg-orb-4 {
+    animation: frostDriftD 14s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
 .frosted-link-card {
   backface-visibility: hidden;
 }

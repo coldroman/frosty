@@ -566,7 +566,7 @@ export default function App() {
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
         <div
-          className={`absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
+          className={`bg-orb-1 absolute -top-[16%] -left-[4%] sm:left-[6%] h-[32rem] w-[38rem] sm:h-[46rem] sm:w-[54rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
             isDark ? 'opacity-55' : 'opacity-95'
           }`}
           style={{
@@ -577,7 +577,7 @@ export default function App() {
         />
 
         <div
-          className={`absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
+          className={`bg-orb-2 absolute top-[8%] -right-[12%] sm:right-[0%] h-[34rem] w-[40rem] sm:h-[48rem] sm:w-[56rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
             isDark ? 'opacity-70' : 'opacity-90'
           }`}
           style={{
@@ -588,7 +588,7 @@ export default function App() {
         />
 
         <div
-          className={`absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
+          className={`bg-orb-3 absolute bottom-[2%] left-[2%] sm:left-[16%] h-[30rem] w-[36rem] sm:h-[42rem] sm:w-[50rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
             isDark ? 'opacity-35' : 'opacity-90'
           }`}
           style={{
@@ -599,7 +599,7 @@ export default function App() {
         />
 
         <div
-          className={`absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
+          className={`bg-orb-4 absolute -bottom-[16%] -right-[2%] sm:right-[10%] h-[34rem] w-[40rem] sm:h-[50rem] sm:w-[58rem] rounded-full blur-xl sm:blur-2xl transition-opacity duration-900 ${
             isDark ? 'opacity-75' : 'opacity-90'
           }`}
           style={{
