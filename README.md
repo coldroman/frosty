@@ -7,9 +7,6 @@
   </p>
 
   <p>
-    <a href="https://coldroman.github.io/Frosty">
-      <img src="https://img.shields.io/badge/Live_Demo-coldroman.github.io-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
-    </a>
     <img src="https://img.shields.io/badge/React-18.3-20232a?style=for-the-badge&logo=react&logoColor=61dafb" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.6-0f172a?style=for-the-badge&logo=typescript&logoColor=38bdf8" alt="TypeScript" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-0f172a?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS" />
