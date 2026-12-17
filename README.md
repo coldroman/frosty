@@ -94,7 +94,3 @@ All personal details, localization strings, and social cards live in a single co
 - **`DEFAULT_VISIBLE_COUNT`** — number of links shown before expanding the drawer.
 
 ---
-
-<div align="center">
-  <sub>Crafted with ❄️ by <a href="https://github.com/coldroman">@coldroman</a></sub>
-</div>
